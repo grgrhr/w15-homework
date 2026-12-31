@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1151_人工智慧應用實務_夜會三A｜第 1–15 週課程與作業統整網站</title>
+  <!-- Google Fonts: Noto Sans TC & Figtree -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'morning-bg': '#F6F8F6',
+            'morning-sub': '#EAF0EC',
+            'tea-green': '#1E4D3B',
+            'tea-green-dark': '#15211A',
+            'black-tea': '#6E3418',
+            'ink-main': '#17201B',
+            'ink-sub': '#46534C',
+            'cream-paper': '#FAF8F4',
+          },
+          fontFamily: {
+            sans: ['"Figtree"', '"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F6F8F6;
+      color: #17201B;
+      font-family: 'Figtree', 'Noto Sans TC', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EAF0EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E4D3B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-tea-green selection:text-white">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="flex items-center gap-2.5 rounded-2xl bg-tea-green-dark px-5 py-3 text-sm font-medium text-white shadow-xl border border-white/10">
+      <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">已複製到剪貼簿</span>
+    </div>
+  </div>
+
+  <!-- 1. 頂部固定導覽列 -->
+  <header class="sticky top-0 z-40 border-b border-ink-main/10 bg-morning-bg/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-tea-green text-sm font-bold text-white shadow-sm group-hover:bg-tea-green-dark transition-colors">
+          W15
+        </span>
+        <span class="text-sm sm:text-base font-bold tracking-tight text-ink-main">
+          1151 AI應用實務｜<span class="text-tea-green">W1–W15</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-ink-sub">
+        <a href="#hero" class="rounded-lg px-3 py-2 hover:bg-morning-sub hover:text-tea-green transition-colors">課程總覽</a>
+        <a href="#timeline" class="rounded-lg px-3 py-2 hover:bg-morning-sub hover:text-tea-green transition-colors">W1–W15 時間軸</a>
+        <a href="#midterm" class="rounded-lg px-3 py-2 hover:bg-morning-sub hover:text-tea-green transition-colors">期中評量</a>
+        <a href="#w15-project" class="rounded-lg px-3 py-2 hover:bg-morning-sub hover:text-tea-green transition-colors">W15 文化吉得堡</a>
+        <a href="#resources" class="rounded-lg px-3 py-2 hover:bg-morning-sub hover:text-tea-green transition-colors">學習資源庫</a>
+        <a href="#checklist" class="rounded-lg px-3 py-2 hover:bg-morning-sub hover:text-tea-green transition-colors">繳交檢核</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="切換選單" class="md:hidden rounded-xl border border-ink-main/10 bg-white p-2 text-ink-main shadow-sm">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-ink-main/10 bg-white px-4 py-3 md:hidden">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-ink-sub">
+        <a href="#hero" class="mobile-link rounded-xl bg-morning-bg px-3 py-2.5 hover:text-tea-green">課程總覽</a>
+        <a href="#timeline" class="mobile-link rounded-xl bg-morning-bg px-3 py-2.5 hover:text-tea-green">W1–W15 時間軸</a>
+        <a href="#midterm" class="mobile-link rounded-xl bg-morning-bg px-3 py-2.5 hover:text-tea-green">期中評量</a>
+        <a href="#w15-project" class="mobile-link rounded-xl bg-morning-bg px-3 py-2.5 hover:text-tea-green">W15 文化吉得堡</a>
+        <a href="#resources" class="mobile-link rounded-xl bg-morning-bg px-3 py-2.5 hover:text-tea-green">學習資源庫</a>
+        <a href="#checklist" class="mobile-link rounded-xl bg-morning-bg px-3 py-2.5 hover:text-tea-green">繳交檢核</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero 首屏總覽區 -->
+    <section id="hero" class="relative overflow-hidden border-b border-ink-main/5 bg-gradient-to-b from-morning-bg via-morning-sub/60 to-morning-bg py-14 sm:py-20">
+      <!-- Subtle decorative background circles -->
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-tea-green/5 blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-black-tea/5 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-tea-green/20 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-tea-green shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-tea-green"></span>
+            115 學年度第 1 學期｜期末成果與作業總整理
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-ink-main leading-tight">
+            1151 人工智慧應用實務：<br class="hidden sm:block" />
+            <span class="text-tea-green">第 1–15 週</span>作業統整網站
+          </h1>
+          <p class="mt-4 text-base sm:text-lg font-medium text-ink-sub">
+            致理科技大學 <span class="text-ink-main font-semibold">夜會三A</span>｜<span class="text-ink-main font-semibold">劉婉伶</span>｜授課教師：<span class="text-ink-main font-semibold">蘇志雄</span>
+          </p>
+          <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-ink-sub">
+            延續第 15 週個人專案「三峽文化吉得堡」的清新晨光瓷白與松綠茶褐視覺語彙，完整收錄從 AI 基礎應用、期中雙報告彙整，到 4 大前端 Skills 打造無 AI 味品牌官網的學習歷程。
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#timeline" class="inline-flex items-center gap-2 rounded-2xl bg-tea-green px-5 py-3 text-sm font-semibold text-white shadow-md hover:bg-tea-green-dark transition-all">
+              瀏覽 W1–W15 時間軸
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#w15-project" class="inline-flex items-center gap-2 rounded-2xl border border-black-tea/25 bg-white px-5 py-3 text-sm font-semibold text-black-tea shadow-sm hover:bg-black-tea/5 transition-all">
+              檢視 W15 文化吉得堡
+            </a>
+          </div>
+        </div>
+
+        <!-- 指標卡片 -->
+        <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-sub">完整學習歷程</p>
+            <p class="mt-2 text-2xl font-black text-tea-green">15 週</p>
+            <p class="mt-1 text-xs text-ink-sub">從基礎導入、資料蒐集到前端部署</p>
+          </div>
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-sub">W10 期中彙整</p>
+            <p class="mt-2 text-2xl font-black text-black-tea">Part 1 + 2</p>
+            <p class="mt-1 text-xs text-ink-sub">重點整理 20% ＋ 未壓縮作業整合 60%</p>
+          </div>
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-sub">W15 壓軸官網</p>
+            <p class="mt-2 text-xl font-black text-ink-main">三峽文化吉得堡</p>
+            <p class="mt-1 text-xs text-ink-sub">新北市三峽區文化路 230 號在地早餐</p>
+          </div>
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-ink-sub">實戰設計工作流</p>
+            <p class="mt-2 text-2xl font-black text-tea-green">4 大 Skills</p>
+            <p class="mt-1 text-xs text-ink-sub">Impeccable / UI UX Pro Max / Taste / frontend-design</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. W1–W15 課程與作業互動時間軸 -->
+    <section id="timeline" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-black-tea">Timeline & Assignments</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-black text-ink-main">W1–W15 課程與作業互動時間軸</h2>
+            <p class="mt-2 text-sm text-ink-sub">點擊任一階段卡片可展開查看「學習重點」、「對應產出」與「個人備註」。</p>
+          </div>
+
+          <!-- 階段篩選按鈕 -->
+          <div id="timeline-filters" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active rounded-xl bg-tea-green px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all">全部</button>
+            <button data-filter="early" class="filter-btn rounded-xl border border-ink-main/10 bg-white px-4 py-2 text-xs font-semibold text-ink-sub hover:border-tea-green/40 hover:text-tea-green transition-all">前期基礎 W1–W9</button>
+            <button data-filter="mid" class="filter-btn rounded-xl border border-ink-main/10 bg-white px-4 py-2 text-xs font-semibold text-ink-sub hover:border-tea-green/40 hover:text-tea-green transition-all">期中彙整 W10</button>
+            <button data-filter="late" class="filter-btn rounded-xl border border-ink-main/10 bg-white px-4 py-2 text-xs font-semibold text-ink-sub hover:border-tea-green/40 hover:text-tea-green transition-all">進階實戰 W11–W15</button>
+          </div>
+        </div>
+
+        <!-- 時間軸卡片容器 -->
+        <div id="timeline-container" class="mt-8 space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. W10 期中報告規範與檔名產生器 -->
+    <section id="midterm" class="border-y border-ink-main/10 bg-morning-sub py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-tea-green">Midterm Milestone</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-black text-ink-main">W10 期中報告規範與檔名產生器</h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-sub">
+              依蘇志雄老師規定，第 10 週期中報告須分為兩大部分繳交，且 Part 2 附件不可壓縮。使用右側互動小工具，可即時生成並一鍵複製符合規範的檔案名稱。
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <div class="rounded-2xl border border-tea-green/15 bg-white p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-ink-main">Part 1：課程重點整理</span>
+                  <span class="rounded-full bg-tea-green/10 px-2.5 py-0.5 text-xs font-bold text-tea-green">占 20%</span>
+                </div>
+                <p class="mt-1.5 text-xs text-ink-sub">統整 W1–W9 課堂核心觀念、操作流程與 YouTube 教學影片重點摘要。</p>
+              </div>
+              <div class="rounded-2xl border border-black-tea/15 bg-white p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-ink-main">Part 2：作業整合整理</span>
+                  <span class="rounded-full bg-black-tea/10 px-2.5 py-0.5 text-xs font-bold text-black-tea">占 60%</span>
+                </div>
+                <p class="mt-1.5 text-xs text-ink-sub">彙整歷週實作截圖與作業檔案（須保留<strong>未壓縮附件</strong>以便老師批閱）。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 互動檔名產生器 -->
+          <div class="lg:col-span-7 rounded-3xl border border-ink-main/10 bg-white p-6 sm:p-8 shadow-sm">
+            <h3 class="text-base font-bold text-ink-main">即時檔名產生器</h3>
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="input-class" class="block text-xs font-semibold text-ink-sub mb-1.5">班級</label>
+                <input id="input-class" type="text" value="夜會三A" class="w-full rounded-xl border border-ink-main/15 bg-morning-bg px-3.5 py-2.5 text-sm font-medium text-ink-main focus:border-tea-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-tea-green/20" />
+              </div>
+              <div>
+                <label for="input-id" class="block text-xs font-semibold text-ink-sub mb-1.5">學號</label>
+                <input id="input-id" type="text" placeholder="請輸入學號（例：11200001）" value="學號" class="w-full rounded-xl border border-ink-main/15 bg-morning-bg px-3.5 py-2.5 text-sm font-medium text-ink-main focus:border-tea-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-tea-green/20" />
+              </div>
+              <div>
+                <label for="input-name" class="block text-xs font-semibold text-ink-sub mb-1.5">姓名</label>
+                <input id="input-name" type="text" value="劉婉伶" class="w-full rounded-xl border border-ink-main/15 bg-morning-bg px-3.5 py-2.5 text-sm font-medium text-ink-main focus:border-tea-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-tea-green/20" />
+              </div>
+              <div>
+                <label for="input-date" class="block text-xs font-semibold text-ink-sub mb-1.5">日期（例：1151117）</label>
+                <input id="input-date" type="text" value="1151117" class="w-full rounded-xl border border-ink-main/15 bg-morning-bg px-3.5 py-2.5 text-sm font-medium text-ink-main focus:border-tea-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-tea-green/20" />
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <!-- Output 1 -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-ink-main/10 bg-morning-bg p-4">
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-tea-green">Part 1 檔名</span>
+                  <p id="output-part1" class="mt-0.5 truncate text-sm font-bold text-ink-main">夜會三A-學號-劉婉伶-1課程重點整理-1151117.docx</p>
+                </div>
+                <button data-copy-target="output-part1" class="copy-btn shrink-0 rounded-xl bg-tea-green px-4 py-2 text-xs font-semibold text-white hover:bg-tea-green-dark transition-colors">
+                  複製檔名
+                </button>
+              </div>
+              <!-- Output 2 -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-ink-main/10 bg-morning-bg p-4">
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-black-tea">Part 2 檔名</span>
+                  <p id="output-part2" class="mt-0.5 truncate text-sm font-bold text-ink-main">夜會三A-學號-劉婉伶-2作業整合整理-1151117.docx</p>
+                </div>
+                <button data-copy-target="output-part2" class="copy-btn shrink-0 rounded-xl bg-black-tea px-4 py-2 text-xs font-semibold text-white hover:opacity-90 transition-opacity">
+                  複製檔名
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. W15 壓軸作業專區：三峽「文化吉得堡」官網製作紀錄 -->
+    <section id="w15-project" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-black-tea">Week 15 Capstone Project</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-black text-ink-main">三峽「文化吉得堡」官網製作紀錄</h2>
+            <p class="mt-2 text-sm text-ink-sub">
+              專案日期：115.12.22｜本地路徑：<code class="rounded bg-morning-sub px-1.5 py-0.5 text-xs font-semibold text-tea-green">E:\SU004-AntiGravity\1151222-site3</code>
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="mt-8 flex flex-wrap gap-2 border-b border-ink-main/10 pb-3">
+          <button data-tab="tab-sop" class="tab-btn active rounded-xl bg-tea-green px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all">
+            1. 4 大 Skills 與 6 步 SOP
+          </button>
+          <button data-tab="tab-compare" class="tab-btn rounded-xl border border-ink-main/10 bg-white px-4 py-2.5 text-sm font-semibold text-ink-sub hover:text-tea-green transition-all">
+            2. 專案特色與教案對照表
+          </button>
+          <button data-tab="tab-palette" class="tab-btn rounded-xl border border-ink-main/10 bg-white px-4 py-2.5 text-sm font-semibold text-ink-sub hover:text-tea-green transition-all">
+            3. 色彩與設計規範色票卡
+          </button>
+        </div>
+
+        <!-- Tab 1: 6 步 SOP -->
+        <div id="tab-sop" class="tab-panel mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-tea-green/10 text-sm font-black text-tea-green">01</span>
+            <h3 class="mt-3 text-base font-bold text-ink-main">規劃｜Impeccable</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-sub">確立網站定位、目標客群、頁面架構與品牌敘事語氣，建立設計決策基準。</p>
+            <div class="mt-4 rounded-xl bg-morning-bg px-3 py-2 text-xs font-mono font-semibold text-tea-green">產出：.impeccable.md</div>
+          </div>
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-tea-green/10 text-sm font-black text-tea-green">02</span>
+            <h3 class="mt-3 text-base font-bold text-ink-main">設計系統｜UI UX Pro Max</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-sub">定義色彩 tokens、字體階層、間距系統與元件規範，確保全站視覺一致性。</p>
+            <div class="mt-4 rounded-xl bg-morning-bg px-3 py-2 text-xs font-mono font-semibold text-tea-green">產出：design-system.md</div>
+          </div>
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-black-tea/10 text-sm font-black text-black-tea">03</span>
+            <h3 class="mt-3 text-base font-bold text-ink-main">美術發牌｜Taste</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-sub">採用 <code class="font-semibold">panorama + feature</code> 風格牌組與 <code class="font-semibold">day-with-it</code> 清晨敘事節奏，去除 AI 罐頭感。</p>
+            <div class="mt-4 rounded-xl bg-morning-bg px-3 py-2 text-xs font-mono font-semibold text-black-tea">產出：taste.md</div>
+          </div>
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-tea-green/10 text-sm font-black text-tea-green">04</span>
+            <h3 class="mt-3 text-base font-bold text-ink-main">先計畫再寫碼｜frontend-design</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-sub">逐區規劃版面佈局、響應式斷點與 5 大互動設計，確認藍圖後再開始撰寫程式碼。</p>
+            <div class="mt-4 rounded-xl bg-morning-bg px-3 py-2 text-xs font-mono font-semibold text-tea-green">產出：plan.md</div>
+          </div>
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-tea-green-dark text-sm font-black text-white">05</span>
+            <h3 class="mt-3 text-base font-bold text-ink-main">建站｜單一檔案官網</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-sub">整合 HTML、Tailwind CSS 與互動 JS，打造完整可離線預覽的三峽文化吉得堡品牌官網。</p>
+            <div class="mt-4 rounded-xl bg-morning-bg px-3 py-2 text-xs font-mono font-semibold text-ink-main">產出：index.html</div>
+          </div>
+          <div class="rounded-2xl border border-ink-main/10 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-black-tea/10 text-sm font-black text-black-tea">06</span>
+            <h3 class="mt-3 text-base font-bold text-ink-main">審查｜Impeccable Audit</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-sub">執行 <code class="font-semibold">npx impeccable detect index.html</code> 進行自動化偵測，針對問題逐項修正。</p>
+            <div class="mt-4 rounded-xl bg-morning-bg px-3 py-2 text-xs font-mono font-semibold text-black-tea">產出：audit.md</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 教案對照表 -->
+        <div id="tab-compare" class="tab-panel hidden mt-6 overflow-x-auto rounded-2xl border border-ink-main/10 bg-white shadow-sm">
+          <table class="w-full min-w-[640px] text-left text-sm">
+            <thead class="bg-tea-green-dark text-white">
+              <tr>
+                <th class="px-5 py-3.5 font-semibold">對照項目</th>
+                <th class="px-5 py-3.5 font-semibold">個人專案：三峽「文化吉得堡」</th>
+                <th class="px-5 py-3.5 font-semibold text-white/80">課堂教案範本：致理豆花</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ink-main/10 text-ink-sub">
+              <tr class="hover:bg-morning-bg/60">
+                <td class="px-5 py-3.5 font-semibold text-ink-main">店址地點</td>
+                <td class="px-5 py-3.5 font-medium text-tea-green">新北市三峽區文化路 230 號</td>
+                <td class="px-5 py-3.5">新北市板橋區（致理商圈）</td>
+              </tr>
+              <tr class="hover:bg-morning-bg/60">
+                <td class="px-5 py-3.5 font-semibold text-ink-main">開業年份與世代</td>
+                <td class="px-5 py-3.5 font-medium text-tea-green">2013 年開業｜第一代經營</td>
+                <td class="px-5 py-3.5">1980 / 1990 年代開業</td>
+              </tr>
+              <tr class="hover:bg-morning-bg/60">
+                <td class="px-5 py-3.5 font-semibold text-ink-main">營業時間與服務</td>
+                <td class="px-5 py-3.5">06:00–11:00 全年無公休；內用、外帶、Uber Eats、foodpanda</td>
+                <td class="px-5 py-3.5">傳統甜品時段、現場內用與外帶為主</td>
+              </tr>
+              <tr class="hover:bg-morning-bg/60">
+                <td class="px-5 py-3.5 font-semibold text-ink-main">招牌特色品項</td>
+                <td class="px-5 py-3.5">火燒煮紅茶、招牌竹筍沙拉、香味十足套餐、焗烤厚片、伯爵奶茶</td>
+                <td class="px-5 py-3.5">手工鹽滷豆花、黑糖薑汁、配料組合</td>
+              </tr>
+              <tr class="hover:bg-morning-bg/60">
+                <td class="px-5 py-3.5 font-semibold text-ink-main">價格區間</td>
+                <td class="px-5 py-3.5 font-semibold text-black-tea">NT$ 30 – 100 元</td>
+                <td class="px-5 py-3.5">銅板甜品價位</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 3: 色票卡 -->
+        <div id="tab-palette" class="tab-panel hidden mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <button data-hex="#FAF8F4" class="swatch-btn group rounded-2xl border border-ink-main/10 bg-white p-4 text-left shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all">
+            <div class="h-24 w-full rounded-xl border border-ink-main/10" style="background-color: #FAF8F4;"></div>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-ink-main">#FAF8F4</span>
+              <span class="text-[11px] font-semibold text-tea-green opacity-0 group-hover:opacity-100 transition-opacity">點擊複製</span>
+            </div>
+            <p class="mt-0.5 text-xs text-ink-sub">晨光瓷白｜主底色與留白</p>
+          </button>
+
+          <button data-hex="#1E4D3B" class="swatch-btn group rounded-2xl border border-ink-main/10 bg-white p-4 text-left shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all">
+            <div class="h-24 w-full rounded-xl" style="background-color: #1E4D3B;"></div>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-ink-main">#1E4D3B</span>
+              <span class="text-[11px] font-semibold text-tea-green opacity-0 group-hover:opacity-100 transition-opacity">點擊複製</span>
+            </div>
+            <p class="mt-0.5 text-xs text-ink-sub">三峽茶葉松綠｜主行動色</p>
+          </button>
+
+          <button data-hex="#6E3418" class="swatch-btn group rounded-2xl border border-ink-main/10 bg-white p-4 text-left shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all">
+            <div class="h-24 w-full rounded-xl" style="background-color: #6E3418;"></div>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-ink-main">#6E3418</span>
+              <span class="text-[11px] font-semibold text-tea-green opacity-0 group-hover:opacity-100 transition-opacity">點擊複製</span>
+            </div>
+            <p class="mt-0.5 text-xs text-ink-sub">火燒紅茶褐｜強調輔色</p>
+          </button>
+
+          <button data-hex="#17221B" class="swatch-btn group rounded-2xl border border-ink-main/10 bg-white p-4 text-left shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all">
+            <div class="h-24 w-full rounded-xl" style="background-color: #17221B;"></div>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-ink-main">#17221B</span>
+              <span class="text-[11px] font-semibold text-tea-green opacity-0 group-hover:opacity-100 transition-opacity">點擊複製</span>
+            </div>
+            <p class="mt-0.5 text-xs text-ink-sub">深森林墨綠｜深色對比與文字</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 延伸學習資源庫（純文字清單與分類篩選） -->
+    <section id="resources" class="bg-tea-green-dark py-16 sm:py-20 text-white">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Knowledge Base</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-black text-white">延伸學習資源庫</h2>
+            <p class="mt-2 text-sm text-white/70">整理 4 大學習主軸重點筆記，支援分類標籤篩選（純文字清單，確保離線與各環境皆可穩定瀏覽）。</p>
+          </div>
+
+          <div id="resource-filters" class="flex flex-wrap gap-2">
+            <button data-res-filter="all" class="res-btn active rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-tea-green-dark transition-all">全部</button>
+            <button data-res-filter="skills" class="res-btn rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/85 hover:bg-white/15 transition-all">4 大前端 Skills</button>
+            <button data-res-filter="web" class="res-btn rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/85 hover:bg-white/15 transition-all">網站架設基礎</button>
+            <button data-res-filter="git" class="res-btn rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/85 hover:bg-white/15 transition-all">Git 與 GitHub</button>
+            <button data-res-filter="vercel" class="res-btn rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/85 hover:bg-white/15 transition-all">Vercel 部署</button>
+          </div>
+        </div>
+
+        <div id="resource-container" class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 作業繳交互動檢核清單（localStorage 記憶） -->
+    <section id="checklist" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="rounded-3xl border border-ink-main/10 bg-white p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-tea-green">Submission Checklist</span>
+              <h2 class="mt-1 text-2xl font-black text-ink-main">作業繳交互動檢核清單</h2>
+              <p class="mt-1 text-xs text-ink-sub">勾選狀態會自動儲存於瀏覽器 <code class="font-mono">localStorage</code>，重新整理也不會遺失。</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="checklist-progress-text" class="rounded-full bg-tea-green/10 px-3.5 py-1.5 text-xs font-bold text-tea-green">已完成 0 / 9 項</span>
+              <button id="reset-checklist-btn" class="rounded-xl border border-ink-main/15 px-3 py-1.5 text-xs font-semibold text-ink-sub hover:bg-morning-bg transition-colors">
+                重設
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-morning-sub">
+            <div id="checklist-bar" class="h-full w-0 rounded-full bg-tea-green transition-all duration-300"></div>
+          </div>
+
+          <div id="checklist-items" class="mt-6 space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. 頁尾 -->
+  <footer class="border-t border-ink-main/10 bg-morning-sub py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+      <p class="text-sm font-bold text-ink-main">致理科技大學 夜會三A｜1151 人工智慧應用實務｜劉婉伶</p>
+      <p class="text-xs text-ink-sub">設計風格延續 W15 三峽「文化吉得堡」晨光瓷白 × 松綠茶褐</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==============================
+    // 1. Toast Helper (No alert!)
+    // ==============================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(label || `已複製：${text}`);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || `已複製：${text}`);
+      } catch (e) {
+        showToast('複製失敗，請手動選取文字複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==============================
+    // 2. Mobile Menu Toggle
+    // ==============================
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ==============================
+    // 3. W1–W15 Timeline Data & Render
+    // ==============================
+    const timelineData = [
+      {
+        id: 'w1-w8',
+        badge: 'W1–W8',
+        category: 'early',
+        tag: '前期基礎',
+        title: '課程導入與 AI 應用基礎練習',
+        summary: '建立生成式 AI 操作基礎，並系統性蒐集課堂教材、YouTube 教學影片與實作截圖。',
+        highlights: '完成 AI 工具提示詞（Prompt）基礎練習、課堂操作演練，以及期中資料蒐集（篩選 YouTube 教學影片、講義與實作截圖，排除非課程相關雜項）。',
+        output: '課堂筆記整理、實作過程截圖資料夾、精選 YouTube 教學影片清單。',
+        note: '可於此自行補充各週次（如 W2、W4、W6）額外的課堂小練習日期與截圖檔名。',
+      },
+      {
+        id: 'w9',
+        badge: 'W9',
+        category: 'early',
+        tag: '前期基礎',
+        title: '期中前作業盤點與檔案整理',
+        summary: '清點第 1–8 週所有學習素材，確認檔案命名與分類結構，為期中雙報告定稿做準備。',
+        highlights: '檢視缺失截圖與未完成段落，統整目錄階層，區分「課程重點」與「實作附件」兩大類。',
+        output: '期中報告草稿架構、完成分類之原始檔案清單。',
+        note: '建議提前確認所有圖片解析度與 Word 排版樣式，避免 W10 繳交前跑版。',
+      },
+      {
+        id: 'w10',
+        badge: 'W10',
+        category: 'mid',
+        tag: '期中里程碑',
+        title: '期中報告繳交（Part 1 課程重點 ＋ Part 2 作業整合）',
+        summary: '依蘇志雄老師規定完成兩大 Word 報告定稿，並遵守標準檔名格式與未壓縮附件原則。',
+        highlights: 'Part 1 課程重點整理（占 20%）：班級-學號-姓名-1課程重點整理-日期.docx；Part 2 作業整合整理（占 60%，含未壓縮附件）：班級-學號-姓名-2作業整合整理-日期.docx。',
+        output: '两份正式定稿 .docx 報告檔（可直接使用下方檔名產生器核對）。',
+        note: '繳交前務必雙重檢查 Part 2 附件是否為「未壓縮」原始檔。',
+      },
+      {
+        id: 'w11-w14',
+        badge: 'W11–W14',
+        category: 'late',
+        tag: '進階實戰',
+        title: 'AI 應用進階實作與期末專題前置',
+        summary: '從單一對話應用邁向自動化 AI 工作流（如 LINE 串接 Muse 等）與網站建置環境準備。',
+        highlights: '探索 LINE 串接 Muse 等跨平台 AI 工作流應用，並預習前端網頁結構、Git/GitHub 版本控制與雲端部署概念。',
+        output: '進階 AI 工作流實作測試紀錄、期末專題（品牌官網）主題發想與素材蒐集。',
+        note: '可補充 LINE 串接測試心得或期末選題從草稿定案至「三峽文化吉得堡」的過程。',
+      },
+      {
+        id: 'w15',
+        badge: 'W15',
+        category: 'late',
+        tag: '壓軸專案',
+        title: '115.12.22｜4 大前端 Skills 打造無 AI 味官網：三峽「文化吉得堡」',
+        summary: '運用 Impeccable、UI UX Pro Max、Taste、frontend-design 完成 6 步驟開發與自動化審查。',
+        highlights: '實作專案路徑 E:\\SU004-AntiGravity\\1151222-site3。完整產出規劃、設計系統、美術發牌、開發藍圖、單一網頁與稽核報告。',
+        output: '.impeccable.md、design-system.md、taste.md、plan.md、index.html、audit.md。',
+        note: '本作業統整網站即延續 W15 三峽文化吉得堡的清晨瓷白與松綠茶褐視覺規範。',
+      },
+    ];
+
+    const timelineContainer = document.getElementById('timeline-container');
+    let currentFilter = 'all';
+
+    function renderTimeline() {
+      const filtered = currentFilter === 'all'
+        ? timelineData
+        : timelineData.filter((item) => item.category === currentFilter);
+
+      timelineContainer.innerHTML = filtered.map((item, idx) => {
+        const badgeColor =
+          item.category === 'mid'
+            ? 'bg-black-tea text-white'
+            : item.id === 'w15'
+            ? 'bg-tea-green-dark text-emerald-300'
+            : 'bg-tea-green text-white';
+
+        const isOpen = idx === 0 || item.id === 'w15';
+        return `
+          <article class="overflow-hidden rounded-2xl border border-ink-main/10 bg-white shadow-sm transition-all">
+            <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-4 p-5 text-left hover:bg-morning-bg/50 transition-colors" aria-expanded="${isOpen}">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="rounded-xl px-3 py-1.5 text-xs font-black tracking-wide ${badgeColor}">${item.badge}</span>
+                  <span class="rounded-full bg-morning-sub px-2.5 py-1 text-[11px] font-semibold text-ink-sub">${item.tag}</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-base font-bold text-ink-main truncate sm:whitespace-normal">${item.title}</h3>
+                  <p class="mt-0.5 text-xs text-ink-sub">${item.summary}</p>
+                </div>
+              </div>
+              <svg class="accordion-icon h-5 w-5 shrink-0 text-ink-sub transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content border-t border-ink-main/5 bg-morning-bg/40 px-5 py-4 ${isOpen ? '' : 'hidden'}">
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-3 text-xs leading-relaxed">
+                <div class="rounded-xl bg-white p-3.5 border border-ink-main/5">
+                  <p class="font-bold text-tea-green mb-1">學習重點</p>
+                  <p class="text-ink-sub">${item.highlights}</p>
+                </div>
+                <div class="rounded-xl bg-white p-3.5 border border-ink-main/5">
+                  <p class="font-bold text-black-tea mb-1">對應產出</p>
+                  <p class="text-ink-sub">${item.output}</p>
+                </div>
+                <div class="rounded-xl bg-white p-3.5 border border-ink-main/5">
+                  <p class="font-bold text-ink-main mb-1">個人備註</p>
+                  <p class="text-ink-sub">${item.note}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.accordion-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector('.accordion-icon');
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          content.classList.toggle('hidden');
+          icon.classList.toggle('rotate-180');
+        });
+      });
+    }
+
+    document.querySelectorAll('#timeline-filters .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#timeline-filters .filter-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-tea-green', 'text-white', 'shadow-sm');
+          b.classList.add('border', 'border-ink-main/10', 'bg-white', 'text-ink-sub');
+        });
+        btn.classList.add('active', 'bg-tea-green', 'text-white', 'shadow-sm');
+        btn.classList.remove('border', 'border-ink-main/10', 'bg-white', 'text-ink-sub');
+        currentFilter = btn.dataset.filter;
+        renderTimeline();
+      });
+    });
+
+    // ==============================
+    // 4. W10 Filename Generator
+    // ==============================
+    const inputClass = document.getElementById('input-class');
+    const inputId = document.getElementById('input-id');
+    const inputName = document.getElementById('input-name');
+    const inputDate = document.getElementById('input-date');
+    const outputPart1 = document.getElementById('output-part1');
+    const outputPart2 = document.getElementById('output-part2');
+
+    function updateFilenames() {
+      const cls = inputClass.value.trim() || '班級';
+      const id = inputId.value.trim() || '學號';
+      const name = inputName.value.trim() || '姓名';
+      const date = inputDate.value.trim() || '日期';
+      outputPart1.textContent = `${cls}-${id}-${name}-1課程重點整理-${date}.docx`;
+      outputPart2.textContent = `${cls}-${id}-${name}-2作業整合整理-${date}.docx`;
+    }
+
+    [inputClass, inputId, inputName, inputDate].forEach((el) => {
+      el.addEventListener('input', updateFilenames);
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        copyText(target.textContent, '已複製標準檔名！');
+      });
+    });
+
+    // ==============================
+    // 5. W15 Project Tabs & Swatches
+    // ==============================
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-tea-green', 'text-white', 'shadow-sm');
+          b.classList.add('border', 'border-ink-main/10', 'bg-white', 'text-ink-sub');
+        });
+        btn.classList.add('active', 'bg-tea-green', 'text-white', 'shadow-sm');
+        btn.classList.remove('border', 'border-ink-main/10', 'bg-white', 'text-ink-sub');
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        copyText(btn.dataset.hex, `已複製色碼 ${btn.dataset.hex}`);
+      });
+    });
+
+    // ==============================
+    // 6. Resource Library Filter
+    // ==============================
+    const resourceData = [
+      {
+        category: 'skills',
+        label: '4 大前端 Skills 設計',
+        title: 'Impeccable / UI UX Pro Max / Taste / frontend-design 協作',
+        desc: '以規劃、設計系統、美術發牌、開發藍圖到自動化稽核（npx impeccable detect）的 6 步 SOP，系統化去除網頁的「AI 罐頭感」。',
+      },
+      {
+        category: 'web',
+        label: '網站架設基礎',
+        title: '前端、後端、資料庫與 API 核心觀念',
+        desc: '前端負責使用者畫面與互動（HTML/CSS/JS）；後端處理商務邏輯與資料驗證；資料庫持久化儲存內容；API 則是前後端交換資料的標準介面。',
+      },
+      {
+        category: 'web',
+        label: '網站架設基礎',
+        title: '前台（Storefront）與後台（Admin）差異',
+        desc: '前台面向一般訪客與顧客（如文化吉得堡菜單與門市資訊），重視視覺與轉換；後台供管理者維護商品、訂單與權限設定。',
+      },
+      {
+        category: 'git',
+        label: 'Git 與 GitHub',
+        title: '版本控制與雲端程式碼託管',
+        desc: '透過 Git 紀錄每次修改快照（commit），搭配 GitHub Repository 進行雲端備份、歷史回溯與團隊協作管理。',
+      },
+      {
+        category: 'vercel',
+        label: 'Vercel 部署',
+        title: '連結 GitHub 實現免費自動化上線',
+        desc: '將專案推送至 GitHub 後匯入 Vercel，即可自動建置並取得 HTTPS 免費網址；後續每次 push 都會觸發即時預覽與重新部署。',
+      },
+    ];
+
+    const resourceContainer = document.getElementById('resource-container');
+    let currentResFilter = 'all';
+
+    function renderResources() {
+      const filtered = currentResFilter === 'all'
+        ? resourceData
+        : resourceData.filter((r) => r.category === currentResFilter);
+
+      resourceContainer.innerHTML = filtered.map((r) => `
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+          <span class="inline-block rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">${r.label}</span>
+          <h3 class="mt-2.5 text-base font-bold text-white">${r.title}</h3>
+          <p class="mt-2 text-xs leading-relaxed text-white/75">${r.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('#resource-filters .res-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#resource-filters .res-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-white', 'text-tea-green-dark', 'font-bold');
+          b.classList.add('border', 'border-white/20', 'bg-white/5', 'text-white/85', 'font-semibold');
+        });
+        btn.classList.add('active', 'bg-white', 'text-tea-green-dark', 'font-bold');
+        btn.classList.remove('border', 'border-white/20', 'bg-white/5', 'text-white/85', 'font-semibold');
+        currentResFilter = btn.dataset.resFilter;
+        renderResources();
+      });
+    });
+
+    // ==============================
+    // 7. Submission Checklist (localStorage)
+    // ==============================
+    const STORAGE_KEY = 'ai_1151_w1_w15_checklist_v1';
+    const checklistDefinitions = [
+      { id: 'c1', text: 'W1–W8 課程資料、講義與實作截圖已完成歸檔（排除非課程雜項）' },
+      { id: 'c2', text: 'W10 Part 1：課程重點整理（20%）定稿並符合標準檔名' },
+      { id: 'c3', text: 'W10 Part 2：作業整合整理（60%，含未壓縮附件）定稿' },
+      { id: 'c4', text: 'W15 產出確認：.impeccable.md（Impeccable 規劃）' },
+      { id: 'c5', text: 'W15 產出確認：design-system.md（UI UX Pro Max 設計系統）' },
+      { id: 'c6', text: 'W15 產出確認：taste.md（Taste 美術發牌）' },
+      { id: 'c7', text: 'W15 產出確認：plan.md（frontend-design 先計畫再寫碼）' },
+      { id: 'c8', text: 'W15 產出確認：index.html（三峽文化吉得堡單一檔案官網）' },
+      { id: 'c9', text: 'W15 產出確認：audit.md（Impeccable 審查報告與修正紀錄）' },
+    ];
+
+    function loadChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    const checklistItemsEl = document.getElementById('checklist-items');
+    const progressTextEl = document.getElementById('checklist-progress-text');
+    const progressBarEl = document.getElementById('checklist-bar');
+
+    function renderChecklist() {
+      const state = loadChecklistState();
+      let doneCount = 0;
+
+      checklistItemsEl.innerHTML = checklistDefinitions.map((item) => {
+        const checked = !!state[item.id];
+        if (checked) doneCount++;
+        return `
+          <label class="flex cursor-pointer items-center gap-3.5 rounded-2xl border ${checked ? 'border-tea-green/25 bg-tea-green/5' : 'border-ink-main/10 bg-morning-bg/50'} px-4 py-3.5 transition-colors hover:border-tea-green/40">
+            <input type="checkbox" data-check-id="${item.id}" ${checked ? 'checked' : ''} class="h-4.5 w-4.5 rounded border-ink-main/25 text-tea-green accent-tea-green focus:ring-tea-green" />
+            <span class="text-sm font-medium ${checked ? 'text-tea-green line-through opacity-80' : 'text-ink-main'}">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+
+      const pct = Math.round((doneCount / checklistDefinitions.length) * 100);
+      progressTextEl.textContent = `已完成 ${doneCount} / ${checklistDefinitions.length} 項`;
+      progressBarEl.style.width = `${pct}%`;
+
+      checklistItemsEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const nextState = loadChecklistState();
+          nextState[cb.dataset.checkId] = cb.checked;
+          saveChecklistState(nextState);
+          renderChecklist();
+        });
+      });
+    }
+
+    document.getElementById('reset-checklist-btn').addEventListener('click', () => {
+      saveChecklistState({});
+      renderChecklist();
+      showToast('已重設檢核清單進度');
+    });
+
+    // Init
+    renderTimeline();
+    updateFilenames();
+    renderResources();
+    renderChecklist();
+  </script>
+</body>
+</html>
